@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shield AI Login Compatibility Fixture</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main>
+    <span class="eyebrow">BUSINESS-CRITICAL COMPATIBILITY FIXTURE</span>
+    <h1>Example Business Login</h1>
+    <form id="login-form">
+      <label>Email<input type="email" value="demo@example.com" aria-label="Email"></label>
+      <label>Password<input type="password" value="not-a-real-password" aria-label="Password"></label>
+      <button id="login-button" type="submit">Sign in</button>
+    </form>
+    <p id="login-status" role="status">Ready</p>
+  </main>
+  <script>
+    document.getElementById('login-form').addEventListener('submit', function(event) {
+      event.preventDefault();
+      document.getElementById('login-status').textContent = 'Login interaction succeeded';
+    });
+  </script>
+</body>
+</html>

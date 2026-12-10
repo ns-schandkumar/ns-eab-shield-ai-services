@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "properties": {
+    "artifacts": {
+      "items": {
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "canonical_manifest": {
+      "contentEncoding": "base64",
+      "type": "string"
+    },
+    "manifest": {
+      "type": "object"
+    },
+    "signature": {
+      "type": "object"
+    }
+  },
+  "required": [
+    "manifest",
+    "signature",
+    "canonical_manifest",
+    "artifacts"
+  ],
+  "title": "ShieldSignedManifestResponse",
+  "type": "object"
+}

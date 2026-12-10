@@ -1,0 +1,166 @@
+{
+  "$defs": {
+    "Provenance": {
+      "additionalProperties": true,
+      "properties": {
+        "license": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "License",
+          "type": "string"
+        },
+        "source": {
+          "maxLength": 200,
+          "minLength": 1,
+          "title": "Source",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "license"
+      ],
+      "title": "Provenance",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "action": {
+      "enum": [
+        "block_request",
+        "block_navigation",
+        "allow",
+        "hide",
+        "candidate",
+        "warn",
+        "log"
+      ],
+      "title": "Action",
+      "type": "string"
+    },
+    "category": {
+      "maxLength": 80,
+      "pattern": "^[a-z][a-z0-9_:-]*$",
+      "title": "Category",
+      "type": "string"
+    },
+    "enabled": {
+      "default": true,
+      "title": "Enabled",
+      "type": "boolean"
+    },
+    "exclude_domains": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Exclude Domains",
+      "type": "array"
+    },
+    "include_domains": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Include Domains",
+      "type": "array"
+    },
+    "keyword_spec": {
+      "anyOf": [
+        {
+          "additionalProperties": true,
+          "type": "object"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Keyword Spec"
+    },
+    "load_types": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Load Types",
+      "type": "array"
+    },
+    "pattern": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Pattern"
+    },
+    "priority": {
+      "default": 0,
+      "maximum": 10000,
+      "minimum": -10000,
+      "title": "Priority",
+      "type": "integer"
+    },
+    "provenance": {
+      "$ref": "#/$defs/Provenance"
+    },
+    "resource_types": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Resource Types",
+      "type": "array"
+    },
+    "rule_key": {
+      "maxLength": 160,
+      "pattern": "^[A-Za-z0-9_.:-]+$",
+      "title": "Rule Key",
+      "type": "string"
+    },
+    "rule_type": {
+      "enum": [
+        "network",
+        "cosmetic",
+        "keyword",
+        "exception"
+      ],
+      "title": "Rule Type",
+      "type": "string"
+    },
+    "selector": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Selector"
+    },
+    "target_rule_key": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "default": null,
+      "title": "Target Rule Key"
+    }
+  },
+  "required": [
+    "rule_key",
+    "rule_type",
+    "action",
+    "category",
+    "provenance"
+  ],
+  "title": "Rule",
+  "type": "object"
+}
